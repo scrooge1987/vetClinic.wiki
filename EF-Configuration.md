@@ -1,0 +1,1 @@
+there will be tutorial how to configure EF
