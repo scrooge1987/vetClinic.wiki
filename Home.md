@@ -7,6 +7,6 @@ It is a backend part of our studying project, so here you can find a list of all
 * Fluent validation
 * AutoMapper
 * Identity Server 4
-* Code quality and security (SonarQube and SonarCloud)
+* [Code quality and security (SonarQube and SonarCloud)](https://github.com/YuraRov/vetClinic/wiki/SonarQube)
 * Unit testing with XUnit
 
