@@ -1,2 +1,13 @@
-# Welcome to the vetClinic wiki! It's a backend part of our project
+# Home
+Welcome to the vetClinic wiki!  
+
+It is a backend part of our studying project, so here you can find a list of all used technologies. Additionally, each topic includes a detailed description (of course with screenshots) of how to set everything up in your own projects.
+## Content
+* Entity Framework Core and MS SQL
+* Fluent API
+* Fluent validation
+* AutoMapper
+* Identity Server 4
+* Code quality and security (SonarQube and SonarCloud)
+* Unit testing with XUnit
 
