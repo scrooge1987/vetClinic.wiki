@@ -11,12 +11,13 @@ Let's clear up all the necessary terminology:
 ## Java  
 Firstly, check if your machine is compatible [here](https://docs.sonarqube.org/latest/requirements/requirements/). If yes, we need to install [Java](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html) (in our case it is an Java version 11.0.15). After downloading, just open the .exe file and follow the installation steps. Remember it's location on your local disk because that path will be needed to set JAVA_HOME environment variable and not only.   
   
-![JavaInstallation](https://user-images.githubusercontent.com/73534920/172863086-02483b08-6c91-40a0-9b6a-d499f8bfc82f.png)  
+![JavaInstallation](https://user-images.githubusercontent.com/73534920/172933445-73a96493-b6f8-4c5d-af5b-349feae8cbe7.png)
 
 ## SonarQube
 The next thing we need to do is install SonarQube from [this page](https://www.sonarqube.org/downloads/). On the 9th of June 2022, the latest stable version was 9.4 (released in April 2022). We will use free Community Edition, so press the button "Download for free" and wait until the downloading process will be completed.  
  
-![Installation](https://user-images.githubusercontent.com/73534920/172835665-3679a733-c073-43ac-b60a-da7aa9200179.jpg)  
+![Installation](https://user-images.githubusercontent.com/73534920/172933624-484344f4-8aa5-4a7f-a258-f3d40845e2f5.jpg)
+
 Unzip the archive and locate it on your drive. If there are multiple versions of Java installed on your server, you may need to explicitly define which version of Java is used.
 
 To change the Java JVM used by SonarQube, edit $SONARQUBE-HOME/conf/wrapper.conf and update the following line:  
