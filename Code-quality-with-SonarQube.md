@@ -7,12 +7,11 @@ Let's clear up all the necessary terminology:
 * **Software bug** is an error, flaw or fault in the design, development, or operation of computer software that causes it to produce an incorrect or unexpected result, or to behave in unintended ways. By the way tools for code analysis help developers by inspecting the program text beyond the compiler's capabilities to spot potential problems. Although in general the problem of finding all programming errors given a specification is not solvable, these tools exploit the fact that human programmers tend to make certain kinds of simple mistakes often when writing software.
 * **Code coverage or test coverage** is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high test coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low test coverage. 
 # Local installation
-**_Important note: this guide is for Windows users._**  
+**_Important note: this guide is for Windows users (in my case - Windows 10 21H2)_**  
 ## Java  
 Firstly, check if your machine is compatible [here](https://docs.sonarqube.org/latest/requirements/requirements/). If yes, we need to install [Java](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html) (in our case it is an Java version 11.0.15). After downloading, just open the .exe file and follow the installation steps. Remember it's location on your local disk because that path will be needed to set JAVA_HOME environment variable and not only.   
   
 ![JavaInstallation](https://user-images.githubusercontent.com/73534920/172863086-02483b08-6c91-40a0-9b6a-d499f8bfc82f.png)  
-
 
 ## SonarQube
 The next thing we need to do is install SonarQube from [this page](https://www.sonarqube.org/downloads/). On the 9th of June 2022, the latest stable version was 9.4 (released in April 2022). We will use free Community Edition, so press the button "Download for free" and wait until the downloading process will be completed.  
@@ -91,6 +90,8 @@ From the official website [SonarLint](https://www.sonarlint.org/) is a free and 
 # SonarCloud
 
 SonarCloud is another SonarSource product, which offers free analysis of open source projects. Consequently, it allows to analyze your public repositories that are, for example, hosted on GitHub. Now, let's configure our previous demo project for being "tracked" with SonarCloud.
+
+## Setup for GitHub repository
 
 Firstly, we need to register an new account on SonarCloud, you can do this with your GitHub, GitLab or BitBucket existing account, but I will use my personal GitHub. When you finish, the page will look like that:  
 
