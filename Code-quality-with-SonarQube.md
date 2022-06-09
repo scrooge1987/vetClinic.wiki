@@ -83,3 +83,52 @@ If everything passed smoothly, the previous page should be reloaded and you shou
 ![SuccessfulBuild](https://user-images.githubusercontent.com/73534920/172855184-a691ac8e-5a0b-49f8-8151-86dc23eef66b.png)
    
 Congratulations, you've just analyzed your project successfuly :)
+
+# SonarLint  
+
+From the official website [SonarLint](https://www.sonarlint.org/) is a free and open Source IDE extension that identifies and helps you fix quality and security issues as you code. Like a spell checker, SonarLint squiggles flaws and provides real-time feedback and clear remediation guidance to deliver clean code from the get-go. It is supported in most of IDEs (Visual Studio, JetBrains products, Eclipse, Visual Studio Code). Installation has never been asier: just add SonarLint extension and you're free to go.
+
+# SonarCloud
+
+SonarCloud is another SonarSource product, which offers free analysis of open source projects. Consequently, it allows to analyze your public repositories that are, for example, hosted on GitHub. Now, let's configure our previous demo project for being "tracked" with SonarCloud.
+
+Firstly, we need to register an new account on SonarCloud, you can do this with your GitHub, GitLab or BitBucket existing account, but I will use my personal GitHub. When you finish, the page will look like that:  
+
+![StartPage](https://user-images.githubusercontent.com/73534920/172870079-c884b5dd-7c51-4406-9d3f-77ad29d5346a.png)
+
+In order to add new project follow the next steps:  
+
+![AddNewProject](https://user-images.githubusercontent.com/73534920/172871661-2ea8171a-a718-459b-b591-7d8cb2368d60.png)
+  
+On this step, you may be informed about creating new organization, so you need to add the existing GitHub organization (where you have permissions to read and write in repositories) or, it can be your personal account as in my case. So, after that you should add your repository from an organization:  
+ 
+![AddNewRepository](https://user-images.githubusercontent.com/73534920/172872566-ff13c5d3-8af3-4903-96ba-50eaef168f98.png)
+
+The next thing is analysis method, here we choose GitHub actions (it's also a recommended one):  
+
+![AnalysisMethod](https://user-images.githubusercontent.com/73534920/172873391-434d340c-aafd-45e5-a82a-26c6511cb4ed.png)
+  
+After that, we must create a GitHub Secret, just follow this instruction:  
+ 
+![RepositoryToken](https://user-images.githubusercontent.com/73534920/172874366-03d0327e-1cef-4d41-a2d8-b14a15bb8c22.png)  
+
+![RepositorySecret](https://user-images.githubusercontent.com/73534920/172874506-93cf6cef-ac28-49e1-9b2c-01d641ef9ebc.png)
+  
+The next step is a GitHub Action setup:  
+   
+![GithubAction](https://user-images.githubusercontent.com/73534920/172875039-8c18f180-20fe-4385-bd42-b29c07388b35.png)
+![BuildYML](https://user-images.githubusercontent.com/73534920/172875295-b6439bcd-64ad-4dc7-91ca-6b4f291a3f68.png)  
+  
+Just copy the build.yml generated file from SonarCloud and replace <insert_your_build_command> by the actual one (`dotnet build`):  
+  
+![BuildCommand](https://user-images.githubusercontent.com/73534920/172875695-f94ef8ed-8138-484c-a498-cbd6675ea186.png)
+  
+Commit this change directly to master branch and wait for the end of build process:  
+ 
+![JustWait](https://user-images.githubusercontent.com/73534920/172876397-2be182bb-470f-4ce1-bf1a-68c160102fc6.png)  
+
+When this build ends, your SonarCloud page will reload and you get something like that:  
+
+![FinalResult](https://user-images.githubusercontent.com/73534920/172876861-c8210650-e27b-4efc-b634-6b56c9b1bcec.png)
+  
+Hooray! You set everything up! Have a nice day and don't forget to ask questions if you have some.
