@@ -16,7 +16,7 @@ Let's clear up all the necessary terminology:
 * **Code coverage or test coverage** is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high test coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low test coverage. 
 
 # Local installation
-> **_Important note: this guide is for Windows users (in my case - Windows 10 21H2)_**  
+> **Important note: this guide is for Windows users (in my case - Windows 10 21H2)**  
 
 ## Java  
 Firstly, check if your machine is compatible [here](https://docs.sonarqube.org/latest/requirements/requirements/). If yes, we need to install [Java](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html) (the latest SonarQube version requires Java 11). After downloading, just open the .exe file and follow the installation guide. Remember it's location on your local disk because that path will be needed to set JAVA_HOME environment variable if it wasn't set up automatically. To set this variable go to **Control Panel -> System and Security -> System -> Advanced system settings -> Environment Variables -> User variables:**    
