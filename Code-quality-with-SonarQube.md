@@ -96,9 +96,9 @@ SonarCloud is another SonarSource product, which offers free analysis of open so
 
 Firstly, we need to register an new account on SonarCloud, you can do this with your GitHub, GitLab or BitBucket existing account, but I will use my personal GitHub. When you finish, the page will look like that:  
 
-![StartPage](https://user-images.githubusercontent.com/73534920/173035069-0cd550c8-e9b3-4630-b017-f55c541173ea.png)
+![StartPage](https://user-images.githubusercontent.com/73534920/173041084-f10f8d7a-3520-416b-8b51-2cac35401255.png)
 
-It looks similar to our previous SonarQube local page. Now, in order to add new project follow the next steps:  
+It looks very similar to our previous SonarQube page. Now, in order to add new project follow the next steps:  
 
 ![AddNewProject](https://user-images.githubusercontent.com/73534920/173035229-f4a75cdc-4a7b-40f2-84b7-38d12d08ae7c.png)
 
@@ -124,7 +124,7 @@ The next step is an GitHub Action setup:
  
 Just copy the build.yml generated file from SonarCloud and replace <insert_your_build_command> by the actual one (`dotnet build`):  
   
-![BuildCommand](https://user-images.githubusercontent.com/73534920/173036364-970a04ca-1713-4277-8282-e63c9e25d2f9.png)
+![BuildCommand](https://user-images.githubusercontent.com/73534920/173041300-cb8cc729-71af-4ecb-9e75-7e2cd68a52cd.png)
 
 Commit this change directly to master branch and wait for the end of build process:  
   
