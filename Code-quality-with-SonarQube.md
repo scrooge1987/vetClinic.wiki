@@ -1,4 +1,7 @@
 # What is SonarQube and why do we need it?
+
+<img src="https://docs.sonarqube.org/latest/images/dev-cycle.png" alt="SonarQube cycle">
+
 From **<a href="https://en.wikipedia.org/wiki/SonarQube" target="_blank">Wikipedia</a>**, **SonarQube** (formerly Sonar) is an open-source platform developed by SonarSource for continuous inspection of code quality to perform automatic reviews with static analysis of code to detect bugs, code smells on 17 programming languages. SonarQube offers reports on duplicated code, coding standards, unit tests, code coverage, code complexity, comments, bugs and security recommendations.
 ## A little bit of theory
 Let's clear up all the necessary terminology:
