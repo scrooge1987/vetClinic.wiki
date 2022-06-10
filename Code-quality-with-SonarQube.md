@@ -84,7 +84,7 @@ As a prerequisite you need to have the sonarscanner tool installed globally usin
   
 Running a SonarQube analysis is straighforward. You just need to execute the following commands at the root of your solution.
   
-`dotnet sonarscanner begin /k:"demo-project" /d:sonar.host.url="http://localhost:9000"  /d:sonar.login="here_is_your_token"`  
+`dotnet sonarscanner begin /k:"demo-project" /d:sonar.host.url="http://localhost:9000" /d:sonar.login="here_is_your_token"`  
 `dotnet build`  
 `dotnet sonarscanner end /d:sonar.login="here_is_your_token"`  
   
