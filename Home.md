@@ -1,6 +1,7 @@
 Welcome to the vetClinic wiki!  
 
-It is a backend part of our studying project, so here you can find a list of all used technologies. Additionally, each topic includes a detailed description (of course with screenshots) of how to set everything up in your own projects.
+It is a backend part of our studying project, so here you can find a list of all used technologies. Additionally, each topic includes a detailed description with screenshots of how to set everything up in your own projects.
+
 ## Content
 * Entity Framework Core and MS SQL
 * Fluent API
