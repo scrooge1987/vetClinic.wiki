@@ -4,7 +4,7 @@
 # **Components**
 By first, let's take a look to some EF components with what we will be dealing.
  
-* **Context** is class, that represents our database. Context performs entity tracking,receives data from db and does changes to db.
+* **Context** is class, that represents session to our database. Context performs entity tracking,receives data from db and does changes to db.
 
 * **DbSet** is collection that represents certain table of entity.
 
