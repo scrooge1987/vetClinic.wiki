@@ -2,23 +2,30 @@
 
 <img src="https://docs.sonarqube.org/latest/images/dev-cycle.png" alt="SonarQube cycle">
 
-From **<a href="https://en.wikipedia.org/wiki/SonarQube" target="_blank">Wikipedia</a>**, **SonarQube** (formerly Sonar) is an open-source platform developed by SonarSource for continuous inspection of code quality to perform automatic reviews with static analysis of code to detect bugs, code smells on 17 programming languages. SonarQube offers reports on duplicated code, coding standards, unit tests, code coverage, code complexity, comments, bugs and security recommendations.
+From [Wikipedia](https://en.wikipedia.org/wiki/SonarQube), **SonarQube** (formerly Sonar) is an open-source platform developed by SonarSource for continuous inspection of code quality to perform automatic reviews with static analysis of code to detect bugs, code smells on 17 programming languages. SonarQube offers reports on duplicated code, coding standards, unit tests, code coverage, code complexity, comments, bugs and security recommendations.
+
 ## A little bit of theory
 Let's clear up all the necessary terminology:
+
 * **Static program analysis** is the analysis of computer software performed without executing any programs, in contrast with dynamic analysis, which is performed on programs during their execution. In most cases the analysis is performed on some version of a program's source code, and, in other cases, on some form of its object code.
+
 * **Code smell** is any characteristic in the source code of a program that possibly indicates a deeper problem. Determining what is and is not a code smell is subjective, and varies by language, developer, and development methodology. We distinguish three different levels of common code smells: application-level, class-level and method-level.
+
 * **Software bug** is an error, flaw or fault in the design, development, or operation of computer software that causes it to produce an incorrect or unexpected result, or to behave in unintended ways. By the way tools for code analysis help developers by inspecting the program text beyond the compiler's capabilities to spot potential problems. Although in general the problem of finding all programming errors given a specification is not solvable, these tools exploit the fact that human programmers tend to make certain kinds of simple mistakes often when writing software.
+
 * **Code coverage or test coverage** is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high test coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low test coverage. 
+
 # Local installation
 > **_Important note: this guide is for Windows users (in my case - Windows 10 21H2)_**  
+
 ## Java  
-Firstly, check if your machine is compatible <a href="https://docs.sonarqube.org/latest/requirements/requirements/" target="_blank">here</a>. If yes, we need to install <a href="https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html" target="_blank">Java</a> (the latest SonarQube version requires Java 11). After downloading, just open the .exe file and follow the installation guide. Remember it's location on your local disk because that path will be needed to set JAVA_HOME environment variable if it wasn't set up automatically. To set this variable go to **Control Panel -> System and Security -> System -> Advanced system settings -> Environment Variables -> User variables**    
+Firstly, check if your machine is compatible [here](https://docs.sonarqube.org/latest/requirements/requirements/). If yes, we need to install [Java](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html) (the latest SonarQube version requires Java 11). After downloading, just open the .exe file and follow the installation guide. Remember it's location on your local disk because that path will be needed to set JAVA_HOME environment variable if it wasn't set up automatically. To set this variable go to **Control Panel -> System and Security -> System -> Advanced system settings -> Environment Variables -> User variables:**    
   
 ![JavaInstallation](https://user-images.githubusercontent.com/73534920/172933445-73a96493-b6f8-4c5d-af5b-349feae8cbe7.png)
 ![JavaVariable](https://user-images.githubusercontent.com/73534920/173029053-667d5187-1702-4caa-8584-a913d9f4cf37.png)
 
 ## SonarQube
-The next thing is to install SonarQube from <a href="https://www.sonarqube.org/downloads/" target="_blank">this page</a>. On the 10th of June 2022, the latest stable version was 9.4 (released in April 2022). We will use free Community Edition, so press the button "Download for free" and wait until the downloading process will be completed.  
+The next thing is to install SonarQube from [this page](https://www.sonarqube.org/downloads/). On the 10th of June 2022, the latest stable version was 9.4 (released in April 2022). We will use free Community Edition, so press the button "Download for free" and wait until the downloading process will be completed:  
  
 ![Installation](https://user-images.githubusercontent.com/73534920/172933624-484344f4-8aa5-4a7f-a258-f3d40845e2f5.jpg)
 
@@ -97,7 +104,7 @@ SonarCloud is another SonarSource product, which offers free analysis of open so
 
 ## Setup for a GitHub repository
 
-Firstly, we need to register an new account on SonarCloud, you can do this with your GitHub, GitLab or BitBucket existing account, but I will use my personal GitHub. When you finish, the page will look like that:  
+Firstly, we need to register on SonarCloud, you can do this with your GitHub, GitLab or BitBucket account, I will use my personal GitHub account. When you finish, the page will look like that:  
 
 ![StartPage](https://user-images.githubusercontent.com/73534920/173041084-f10f8d7a-3520-416b-8b51-2cac35401255.png)
 
@@ -105,11 +112,11 @@ It looks very similar to our previous SonarQube page. Now, in order to add new p
 
 ![AddNewProject](https://user-images.githubusercontent.com/73534920/173035229-f4a75cdc-4a7b-40f2-84b7-38d12d08ae7c.png)
 
-On this step, you may be informed about creating new organization, so you need to add the existing GitHub organization (where you have permissions to read and write in repositories) or, it can be your personal account as in my case. So, after that you should add your repository from an organization:  
+During this step, you may be informed about creating new organization, so you need to add the existing GitHub organization (where you have permissions to read and write) or, it can be your personal account as in my case. So, after that you should add your repository from an organization:  
  
 ![AddNewRepository](https://user-images.githubusercontent.com/73534920/173035429-ee07d242-129c-400c-8156-b4415fd5ea2a.png)
 
-The next thing is analysis method, here we choose GitHub actions (it's also a recommended one):  
+The next thing is an analysis method, here we choose GitHub actions (it's also a recommended one):  
 
 ![AnalysisMethod](https://user-images.githubusercontent.com/73534920/173035569-acf2b982-ce6e-42c9-9986-b4b112b4f60c.png)
   
