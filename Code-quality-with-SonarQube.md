@@ -16,7 +16,8 @@ Let's clear up all the necessary terminology:
 * **Code coverage or test coverage** is a percentage measure of the degree to which the source code of a program is executed when a particular test suite is run. A program with high test coverage has more of its source code executed during testing, which suggests it has a lower chance of containing undetected software bugs compared to a program with low test coverage. 
 
 # Local installation
-> **Important note: this guide is for Windows users (in my case - Windows 10 21H2)**  
+> **_Important note: this guide is for Windows users (in my case - Windows 10 21H2)_**  
+> **_Advice: press Ctrl + LMB (left mouse button) click to open available linkes in a new browser tab_**
 
 ## Java  
 Firstly, check if your machine is compatible [here](https://docs.sonarqube.org/latest/requirements/requirements/). If yes, we need to install [Java](https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html) (the latest SonarQube version requires Java 11). After downloading, just open the .exe file and follow the installation guide. Remember it's location on your local disk because that path will be needed to set JAVA_HOME environment variable if it wasn't set up automatically. To set this variable go to **Control Panel -> System and Security -> System -> Advanced system settings -> Environment Variables -> User variables:**    
@@ -38,6 +39,7 @@ To change the Java JVM used by SonarQube, edit $SONARQUBE-HOME/conf/wrapper.conf
 ## Starting the local server
 
 The default port is "9000" and the context path is "/". These values can be changed in $SONARQUBE-HOME/conf/sonar.properties:  
+ 
 `sonar.web.host=192.168.0.1`  
 `sonar.web.port=80`  
 `sonar.web.context=/sonarqube`  
@@ -48,7 +50,7 @@ If there aren't any errors, your console output should look like this:
   
 ![SonarConsole](https://user-images.githubusercontent.com/73534920/173025755-441e812f-a8b5-4542-84c3-39d95944d5fb.jpg)
 
-Now, you can now browse SonarQube at <a href="http://localhost:9000/" target="_blank">localhost</a> (the default System administrator credentials are admin/admin). The system suggests you to change the password, so after setting everything up you must log in:  
+Now, you can now browse SonarQube at http://localhost:9000/ (the default System administrator credentials are admin/admin). The system suggests you to change the password, so after setting everything up you must log in:  
 
 ![LoginPage](https://user-images.githubusercontent.com/73534920/173026116-1a39ef75-68f5-4abb-a072-5d454efa4beb.png)
   
@@ -80,12 +82,16 @@ After that you should choose on what kind of project you are working, in this ex
    
 ![ProjectBuild](https://user-images.githubusercontent.com/73534920/173027858-32594b66-74ca-4958-b365-c7f59e8dcb96.png)
    
-As a prerequisite you need to have the sonarscanner tool installed globally using the following command: `dotnet tool install --global dotnet-sonarscanner`  
+As a prerequisite you need to have the sonarscanner tool installed globally using the following command:  
+  
+`dotnet tool install --global dotnet-sonarscanner`  
   
 Running a SonarQube analysis is straighforward. You just need to execute the following commands at the root of your solution.
   
 `dotnet sonarscanner begin /k:"demo-project" /d:sonar.host.url="http://localhost:9000" /d:sonar.login="here_is_your_token"`  
+  
 `dotnet build`  
+  
 `dotnet sonarscanner end /d:sonar.login="here_is_your_token"`  
   
 If everything passed smoothly, the previous page should be reloaded and you should see something like this:   
@@ -148,9 +154,9 @@ Hooray! You set everything up! Have a nice day and don't forget to ask questions
 
 # Additional links
 
-* <a href="https://docs.sonarqube.org/latest/" target="_blank">SonarQube official documentation</a>
-* <a href="https://docs.sonarcloud.io/" target="_blank">SonarCloud official documentation</a>  
-* <a href="https://docs.sonarcloud.io/getting-started/overview/" target="_blank">Getting Started with SonarCloud</a>
-* <a href="https://docs.sonarcloud.io/improving/clean-as-you-code/" target="_blank">Clean as you code principle</a>
+* [SonarQube official documentation](https://docs.sonarqube.org/latest/)
+* [SonarCloud official documentation](https://docs.sonarcloud.io/)
+* [Getting Started with SonarCloud](https://docs.sonarcloud.io/getting-started/overview/)
+* [Clean as you code principle](https://docs.sonarcloud.io/improving/clean-as-you-code/)
 * <a href="https://docs.sonarcloud.io/improving/quality-gates/" target="_blank">SonarCloud Quality Gates</a>
 * <a href="https://docs.sonarcloud.io/improving/new-code-definition/" target="_blank">SonarCloud New Code Definition</a>
