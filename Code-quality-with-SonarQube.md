@@ -158,5 +158,5 @@ Hooray! You set everything up! Have a nice day and don't forget to ask questions
 * [SonarCloud official documentation](https://docs.sonarcloud.io/)
 * [Getting Started with SonarCloud](https://docs.sonarcloud.io/getting-started/overview/)
 * [Clean as you code principle](https://docs.sonarcloud.io/improving/clean-as-you-code/)
-* <a href="https://docs.sonarcloud.io/improving/quality-gates/" target="_blank">SonarCloud Quality Gates</a>
-* <a href="https://docs.sonarcloud.io/improving/new-code-definition/" target="_blank">SonarCloud New Code Definition</a>
+* [SonarCloud Quality Gates](https://docs.sonarcloud.io/improving/clean-as-you-code/)
+* [SonarCloud New Code Definition](https://docs.sonarcloud.io/improving/new-code-definition/)
