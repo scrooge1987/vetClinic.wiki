@@ -134,4 +134,4 @@ If this command has executed successfully you will see your database and table i
 
 ![image](https://user-images.githubusercontent.com/98330987/173402693-4c778744-800e-45e0-aa14-e33c4412be5c.png)
 
-**🎉YAY! we have created our database🎊**
+**🎉YAY! You have created database🎊**
