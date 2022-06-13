@@ -127,7 +127,7 @@ Write `Add-Migration init` in PM console, also make sure that you`re running thi
 
 If everything went smooth you will see new folder Migrations in DataAccess project.
 
-Let's add migrations to database.For that run `Update-Database` command in PM console.
+Let's add migrations to database.For that run `Update-Database` command in PM console. You must run these two commands every time when you need apply changes to database structure.
 
 If this command has executed successfully you will see your database and table in SQL Server Object explorer
 
@@ -135,3 +135,45 @@ If this command has executed successfully you will see your database and table i
 ![image](https://user-images.githubusercontent.com/98330987/173402693-4c778744-800e-45e0-aa14-e33c4412be5c.png)
 
 **🎉YAY! You have created database🎊**
+
+
+# **Configure relationships with FluentAPI**
+
+ There are 3 types of relationships how our entities can be related to each other.
+
+ * One-to-One: one entity can have only another one
+ * One-to-Many: one entity can consist many others
+ * Many-to-Many: many entities can consist many others entities
+
+## One-to-Many
+This is the most used type of relationship. Let's imagine that we have entities Delivery and Item and Delivery can consist many items.
+
+Add navigation properties in these classes by first.
+
+Delivery:
+``` c#
+ public class Delivery
+    {
+        public int Id { get; set; }
+        public string StartPoint { get; set; }
+        public string EndPoint { get; set; }
+        public IEnumerable<Item> Items { get; set; }
+    }
+```
+
+Item:
+``` c#
+ public class Item
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public int Amount { get; set; }
+
+        public int DeliveryId { get; set; }
+        public Delivery Delivery { get; set; }
+    }
+```
+
+Navigation property will be loaded by entity framework when we execute query and in this property will be related entity.
+
+Now, lets add configuration to Item entity
