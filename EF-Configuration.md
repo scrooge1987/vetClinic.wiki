@@ -42,6 +42,11 @@ So let's start configuring EF in our API. It's better to write all EF related co
 3. Install necessary packages
 
 ![image](https://user-images.githubusercontent.com/98330987/173339913-a95f320d-20eb-495a-a5bb-89a318040290.png)
+
+ And this one in your web API project
+
+![image](https://user-images.githubusercontent.com/98330987/173401677-33ddaf6b-9763-451e-8656-b54476eaca79.png)
+ 
  
 4. Add context class in folder Context
 
@@ -97,4 +102,36 @@ public void Configure(EntityTypeBuilder<Item> builder)
 ```
 In configuration class we can configure structure of our entity representation table. We can set keys,
 additional information about properties and relationships between tables.This configuration will be applied to migration when we create migration.
+
+6. We have everything ready to create our database and first migration.But we still need connect our DB context to our web API.Lets do that.
+
+  In your **appsettings.json** file add this section: 
+
+``` JSON
+"ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=Sandbox;Trusted_Connection=True;"
+  }
+```
+In this tutorial we are using MSSQL server, so make sure that you have it installed.  
+
+Now add your DBContext to services in Program.cs file: 
+
+``` c#
+builder.Services.AddDbContext<SandboxContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+```
+ 7.Now lets add migration. ❗**Don't forget build your entire solution before adding migration**❗
   
+Write `Add-Migration init` in PM console, also make sure that you`re running this command in DataAccess project.
+![image](https://user-images.githubusercontent.com/98330987/173401187-f318a070-59f7-47e7-86eb-0d9714bc41b6.png)
+
+If everything went smooth you will see new folder Migrations in DataAccess project.
+
+Let's add migrations to database.For that run `Update-Database` command in PM console.
+
+If this command has executed successfully you will see your database and table in SQL Server Object explorer
+
+
+![image](https://user-images.githubusercontent.com/98330987/173402693-4c778744-800e-45e0-aa14-e33c4412be5c.png)
+
+**🎉YAY! we have created our database🎊**
