@@ -45,6 +45,8 @@ So let's start configuring EF in our API. It's better to write all EF related co
  
 4. Add context class in folder Context
 
+``` c#
+
 public class SandboxContext : DbContext
     {
         public DbSet<Item> Items { get; set; }
@@ -61,5 +63,38 @@ public class SandboxContext : DbContext
     }
   
 
+```
 
+Here, we have overridden `OnModelCreating` method for adding FluentAPI configurations, that we will discuss in next step. Method `modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly)` will load all configurations automatically.
+
+5. Let's configure FluentAPI. In this tutorial we are using some simple class like that:
+``` c#
+
+public class Item
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public int Amount { get; set; }
+    }
+
+``` 
+
+Create ItemConfiguration in Configurations folder and write following code: 
+
+```c#
+public void Configure(EntityTypeBuilder<Item> builder)
+        {
+            builder
+                .HasKey(item => item.Id);
+
+            builder
+                .Property(item => item.Name)
+                .HasMaxLength(60);
+
+            builder.ToTable("Items");
+        }
+
+```
+In configuration class we can configure structure of our entity representation table. We can set keys,
+additional information about properties and relationships between tables.This configuration will be applied to migration when we create migration.
   
