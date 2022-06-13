@@ -31,12 +31,15 @@ be generated based on FleuntAPI configuration.
 
 # **How to configure Entity framework**
 So let's start configuring EF in our API. It's better to write all EF related code in separate project.
-1. Firstly, create a class library project in your solution
+1.  Firstly, create a class library project in your solution
+
 ![image](https://user-images.githubusercontent.com/98330987/173336160-bbbd922d-3d12-4051-a6ec-726c69dccf25.png)
 
-2.Delete this default class
+2. Delete the default class and add following folders
 
-![image](https://user-images.githubusercontent.com/98330987/173336419-6c4fe71c-94ed-4a12-8d23-cc33068e3217.png)
- 
+![image](https://user-images.githubusercontent.com/98330987/173338631-afe90358-078b-45be-944f-c7c3ef609bec.png)
+
+  
+
 
   
