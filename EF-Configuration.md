@@ -39,6 +39,26 @@ So let's start configuring EF in our API. It's better to write all EF related co
 
 ![image](https://user-images.githubusercontent.com/98330987/173338631-afe90358-078b-45be-944f-c7c3ef609bec.png)
 
+3. Install necessary packages
+
+![image](https://user-images.githubusercontent.com/98330987/173339913-a95f320d-20eb-495a-a5bb-89a318040290.png)
+ 
+4. Add context class in folder Context
+
+public class SandboxContext : DbContext
+    {
+        public DbSet<Item> Items { get; set; }
+
+        public SandboxContext(DbContextOptions<SandboxContext> options)
+            : base(options) { }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
+        }
+    }
   
 
 
