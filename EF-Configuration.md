@@ -18,7 +18,25 @@ be generated based on FleuntAPI configuration.
 # **Tracking**
    Tracking is useful feature of EF, that allows you track changes of concrete entity and apply these changes when `context.SaveChanges()` is called.
 
-     Tracking in EF is enabled by default, but if you don't need track your entities (especially when you need entire collection of entities) you can call `.AsNoTracking()` this method will execute query _**directly**_ to database, to avoid tracking by DBContext.
+    Tracking in EF is enabled by default, but if you don't need track your entities (especially when you need entire collection of entities) you can call `.AsNoTracking()` this method will execute query _**directly**_ to database, to avoid tracking by DBContext.
 
-  Also it's important to know that you can track only one unique _**instance**_ of entity. Entity's unique is provided by primary key of entity (Id). Like there can be only one instance with unique Id. It's called **Identity resolution**. 
+  Also it's important to know that you can track only one unique _**instance**_ of entity. Entity's unique is provided by primary key of entity (Id). Like there can be only one instance with unique Id. It's called **Identity resolution**. <a href = "https://docs.microsoft.com/en-us/ef/core/querying/tracking#identity-resolution">Check more</a>
+
+ Entity can have states. Query to database will be generated based on these states.
+* Added: entity is being tracked by the context but does not yet exist in the database(INSERT command)
+* Modified: entity is already exists in database and it was modified.(UPDATE command)
+* Deleted: entity exists in database, but when we call `.OnSaveChanges()` it will be deleted from database(DELETE command)
+* Unchanged: entity is tracked, but all changes won't be applied.
+* Detached: entity is not tracked by context.
+
+# **How to configure Entity framework**
+So let's start configuring EF in our API. It's better to write all EF related code in separate project.
+1. Firstly, create a class library project in your solution
+![image](https://user-images.githubusercontent.com/98330987/173336160-bbbd922d-3d12-4051-a6ec-726c69dccf25.png)
+
+2.Delete this default class
+
+![image](https://user-images.githubusercontent.com/98330987/173336419-6c4fe71c-94ed-4a12-8d23-cc33068e3217.png)
+ 
+
   
