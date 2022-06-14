@@ -176,4 +176,12 @@ Item:
 
 Navigation property will be loaded by entity framework when we execute query and in this property will be related entity.
 
-Now, lets add configuration to Item entity
+Now, lets add relationship to ItemConfiguration class
+``` c#
+ builder
+        .HasOne(item => item.Delivery)
+        .WithMany(delivery => delivery.Items)
+        .HasForeignKey(item => item.DeliveryId)
+        .OnDelete(DeleteBehavior.Restrict);
+```
+`DeleteBehavior.Restrict` means 
