@@ -174,7 +174,7 @@ Item:
     }
 ```
 
-Navigation property will be loaded by entity framework when we execute query and in this property will be related entity.
+Navigation property will be loaded by entity framework when we execute query.
 
 Now, lets add relationship to ItemConfiguration class
 ``` c#
@@ -184,4 +184,6 @@ Now, lets add relationship to ItemConfiguration class
         .HasForeignKey(item => item.DeliveryId)
         .OnDelete(DeleteBehavior.Restrict);
 ```
-`DeleteBehavior.Restrict` means 
+`DeleteBehavior.Restrict` means that when we delete object, all related data to this entity will be set null in dependent entities. Like we have some property and that property will be null.
+
+So **don't forget to run `Add-Migration addOneToMany` and `Update-Database` commands.** Only after creating and updating database relationship will be created.
