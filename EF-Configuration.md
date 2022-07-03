@@ -187,3 +187,7 @@ Now, lets add relationship to ItemConfiguration class
 `DeleteBehavior.Restrict` means that when we delete object, all related data to this entity will be set null in dependent entities. Like we have some property and that property will be null.
 
 So **don't forget to run `Add-Migration addOneToMany` and `Update-Database` commands.** Only after creating and updating database relationship will be created.
+
+## One-to-One
+
+This relationship can be described  as 
