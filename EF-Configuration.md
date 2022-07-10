@@ -190,4 +190,40 @@ So **don't forget to run `Add-Migration addOneToMany` and `Update-Database` comm
 
 ## One-to-One
 
-This relationship can be described  as 
+This relationship means only one entity corresponds to another.Relationship between passport and human can be good example of it. Let's consider that we have following entities:
+
+```c#
+ public class User
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public Passport Passport { get; set; }
+    }
+```
+
+```c#
+ public class Passport
+    {
+        public int UserId { get; set; }
+        public string SerialNumber { get; set; }
+        public DateTime DateOfIssue { get; set; }
+
+        public User User { get; set; }
+    }
+```
+  So, let's set up relationship between them, add to the passport's configuration class this configuration:
+
+```c#
+builder.HasOne(passport => passport.User)
+       .WithOne(user => user.Passport)
+       .HasForeignKey<Passport>(passport => passport.UserId);
+```
+You can notice that passport entity doesn't have own primary key, we are using foreign key of user as primary key, in configuration it looks like that:
+```c#
+builder.HasKey(passport => passport.UserId);
+```
+Everything is ready for update of database. Make sure that you've added new DbSets to DbContext class and run commands for creating and updating database. 
+
+This is relationship that we've made
+
+![image](https://user-images.githubusercontent.com/98330987/178166225-53e6e027-e01e-44c1-b45d-96326c9753d5.png)
