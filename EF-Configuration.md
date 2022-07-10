@@ -190,7 +190,7 @@ So **don't forget to run `Add-Migration addOneToMany` and `Update-Database` comm
 
 ## One-to-One
 
-This relationship means only one entity corresponds to another.Relationship between passport and human can be good example of it. Let's consider that we have following entities:
+This relationship means only one entity corresponds to another one.Relationship between passport and human can be good example of it. Let's consider that we have following entities:
 
 ```c#
  public class User
