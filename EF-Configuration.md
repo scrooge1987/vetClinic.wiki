@@ -227,3 +227,6 @@ Everything is ready for update of database. Make sure that you've added new DbSe
 This is relationship that we've made
 
 ![image](https://user-images.githubusercontent.com/98330987/178166225-53e6e027-e01e-44c1-b45d-96326c9753d5.png)
+
+## Many-to-Many
+This type of relationship describes situation when many entities related to another entities.  
