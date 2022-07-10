@@ -2,7 +2,7 @@ Welcome to the vetClinic wiki!
 
 It is a backend part of our studying project, so here you can find a list of all used technologies. Additionally, each topic includes a detailed description with screenshots of how to set everything up in your own projects.
 
-## Content
+# Content
 * [Entity Framework Core Configuration](https://github.com/YuraRov/vetClinic/wiki/EF-Configuration)
 * Fluent API
 * Fluent validation
