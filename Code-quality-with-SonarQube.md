@@ -1,6 +1,6 @@
 # What is SonarQube and why do we need it?
 
-<img src="https://docs.sonarqube.org/latest/images/dev-cycle.png" alt="SonarQube cycle">
+![DevCycle](https://docs.sonarqube.org/latest/images/dev-cycle.png)
 
 From [Wikipedia](https://en.wikipedia.org/wiki/SonarQube), **SonarQube** (formerly Sonar) is an open-source platform developed by SonarSource for continuous inspection of code quality to perform automatic reviews with static analysis of code to detect bugs, code smells on 17 programming languages. SonarQube offers reports on duplicated code, coding standards, unit tests, code coverage, code complexity, comments, bugs and security recommendations.
 
@@ -83,16 +83,15 @@ After that you should choose on what kind of project you are working, in this ex
 ![ProjectBuild](https://user-images.githubusercontent.com/73534920/173027858-32594b66-74ca-4958-b365-c7f59e8dcb96.png)
    
 As a prerequisite you need to have the sonarscanner tool installed globally using the following command:  
-  
-`dotnet tool install --global dotnet-sonarscanner`  
-  
+``` PowerShell 
+dotnet tool install --global dotnet-sonarscanner 
+```
 Running a SonarQube analysis is straighforward. You just need to execute the following commands at the root of your solution.
-  
-`dotnet sonarscanner begin /k:"demo-project" /d:sonar.host.url="http://localhost:9000" /d:sonar.login="here_is_your_token"`  
-  
-`dotnet build`  
-  
-`dotnet sonarscanner end /d:sonar.login="here_is_your_token"`  
+``` PowerShell   
+dotnet sonarscanner begin /k:"demo-project" /d:sonar.host.url="http://localhost:9000" /d:sonar.login="here_is_your_token"  
+dotnet build 
+dotnet sonarscanner end /d:sonar.login="here_is_your_token"
+```
   
 If everything passed smoothly, the previous page should be reloaded and you should see something like this:   
 
@@ -150,13 +149,49 @@ When this build ends, your SonarCloud page will reload and you get something lik
 
 ![FinalResult](https://user-images.githubusercontent.com/73534920/173036658-4cfcf4c2-a463-4b34-9b5d-cf5e69e1f193.png)
   
-Hooray! You set everything up! Have a nice day and don't forget to ask questions if you have some :)
+Hooray! You set everything up!🎉
+
+## Test Coverage Setup
+
+Test coverage reports and test execution reports are important metrics in assessing the quality of your code. Test coverage reports tell you what percentage of your code is covered by your test cases. Test execution reports tell you which tests have been run and their results.
+
+> **_SonarCloud itself does not calculate coverage. To include coverage results in your analysis, you must set up a third-party coverage tool and configure SonarCloud to import the results produced by that tool (see below). This feature is only available for [CI-based analysis](https://docs.sonarcloud.io/advanced-setup/ci-based-analysis/overview/). It is not available for automatic analysis._**
+
+In this part of our tutorial we're going to setup the test coverage of our project with [dotnet-coverage](https://docs.microsoft.com/en-us/dotnet/core/additional-tools/dotnet-coverage). This is a modern alternative to the Visual Studio Code Coverage provided by Microsoft (see above) that outputs results in the same format, is cross-platform and not dependent on having Visual Studio installed. It requires .NET Core 3.1 or later.
+
+So, in our previously created buildSonarQube.yml, you need to add the following "step":
+
+``` YAML
+steps:
+  - name: Install dotnet-coverage
+    run: |
+      dotnet tool install --global dotnet-coverage
+  # other steps: JDK setup, etc.
+```
+
+Here we install dotnet-coverage as a global dotnet tool. The next thing is to edit the "run" part of our *.yml:
+
+``` YAML
+run: |
+  .\.sonar\scanner\dotnet-sonarscanner begin /k:"YuraRov_vetClinic" /o:"softserve-if-146-net" /d:sonar.login="${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml
+  dotnet build --no-incremental
+  dotnet-coverage collect 'dotnet test' -f xml  -o 'coverage.xml'
+  .\.sonar\scanner\dotnet-sonarscanner end /d:sonar.login="${{ secrets.SONAR_TOKEN }}"
+```
+
+In that case, we specify the path to the reports using `sonar.cs.vscoveragexml.reportsPaths`. And the setup is done, you need only to commit your changes directly to your main branch. In order to see your code coverage, go to your SonarCloud and check the last analysis, which should have been started after your commit with changes in *.yml file.
+
+Have a nice day and don't forget to ask questions if you have some :)
 
 # Additional links
-
+## Getting started with Sonar
 * [SonarQube official documentation](https://docs.sonarqube.org/latest/)
 * [SonarCloud official documentation](https://docs.sonarcloud.io/)
 * [Getting Started with SonarCloud](https://docs.sonarcloud.io/getting-started/overview/)
+## Improving your code 
 * [Clean as you code principle](https://docs.sonarcloud.io/improving/clean-as-you-code/)
 * [SonarCloud Quality Gates](https://docs.sonarcloud.io/improving/clean-as-you-code/)
 * [SonarCloud New Code Definition](https://docs.sonarcloud.io/improving/new-code-definition/)
+## Test coverage
+* [Overview](https://docs.sonarcloud.io/enriching/test-coverage/overview/)
+* [.NET Test Coverage](https://docs.sonarcloud.io/enriching/test-coverage/dotnet-test-coverage/)
