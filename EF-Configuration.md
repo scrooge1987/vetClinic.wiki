@@ -186,7 +186,9 @@ Now, lets add relationship to ItemConfiguration class
 ```
 `DeleteBehavior.Restrict` means that when we delete object, all related data to this entity will be set null in dependent entities. Like we have some property and that property will be null.
 
-So **don't forget to run `Add-Migration addOneToMany` and `Update-Database` commands.** Only after creating and updating database relationship will be created.
+So **don't forget to run `Add-Migration addOneToMany` and `Update-Database` commands.** Only after creating and updating database relationship will be created. There is relationship that we've configured
+
+![image](https://user-images.githubusercontent.com/98330987/178256289-c4759d59-b3da-411c-b16a-fd9f568ddcf6.png) 
 
 ## One-to-One
 
@@ -285,5 +287,6 @@ public class UserAchievementConfiguration : IEntityTypeConfiguration<UserAchieve
     }
 ```
 Everything is ready! Now add joining entity DbSet to DbContext, rebuild your solution and run command for creating and updating database. Many-to-Many relationship in database will look similar to this:
+
 ![image](https://user-images.githubusercontent.com/98330987/178255796-b6c1d239-ae7f-4646-8ed6-7f19d9414c32.png)
 
