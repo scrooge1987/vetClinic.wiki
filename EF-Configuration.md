@@ -188,7 +188,7 @@ Now, lets add relationship to ItemConfiguration class
 
 So **don't forget to run `Add-Migration addOneToMany` and `Update-Database` commands.** Only after creating and updating database relationship will be created. There is relationship that we've configured
 
-![image](https://user-images.githubusercontent.com/98330987/178256289-c4759d59-b3da-411c-b16a-fd9f568ddcf6.png) 
+![image](https://user-images.githubusercontent.com/98330987/178256560-b4c90889-4c67-4c91-8195-ccea1ec0003e.png)
 
 ## One-to-One
 
