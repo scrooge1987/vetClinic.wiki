@@ -286,7 +286,7 @@ public class UserAchievementConfiguration : IEntityTypeConfiguration<UserAchieve
         }
     }
 ```
-Everything is ready! Now add joining entity DbSet to DbContext, rebuild your solution and run command for creating and updating database. Many-to-Many relationship in database will look similar to this:
+Everything is ready! Now add joining entity DbSet to DbContext, rebuild your solution and run command for creating migration and updating database. Many-to-Many relationship in database will look similar to this:
 
 ![image](https://user-images.githubusercontent.com/98330987/178255796-b6c1d239-ae7f-4646-8ed6-7f19d9414c32.png)
 
