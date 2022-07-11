@@ -24,7 +24,10 @@ It provides infrastructure(tables in database) that deal with users' identity, r
      | Client |                               |     Server    |
      |        |<-(D)----- Access Token -------|               |
      |        |                               +---------------+
-     |        |
+     |        |                                    ↑     |
+     |        |                 Token verification |     | Token verification
+     |        |                      request       |     |      response
+     |        |                                    |     ↓
      |        |                               +---------------+
      |        |--(E)----- Access Token ------>|    Resource   |
      |        |                               |     Server    |
