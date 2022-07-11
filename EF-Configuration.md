@@ -229,4 +229,61 @@ This is relationship that we've made
 ![image](https://user-images.githubusercontent.com/98330987/178166225-53e6e027-e01e-44c1-b45d-96326c9753d5.png)
 
 ## Many-to-Many
-This type of relationship describes situation when many entities related to another entities.  
+This type of relationship describes situation when many entities related to another entities. For example many users can have many achievements. This one can be good example for describing many-to-many relationship.
+
+```c#
+public class User
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public ICollection<UserAchievement> UserAchievements { get; set; }
+    }
+
+```
+```c#
+public class Achievement 
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public ICollection<UserAchievement> UserAchievements { get; set; }
+    }
+```
+
+We have to create **joining entity**. That entity will keep keys from user and achievement.
+```c#
+public class UserAchievement
+    {
+        public int UserId { get; set; }
+        public User? User { get; set; }
+
+        public int AchievementId { get; set; }
+        public Achievement? Achievement { get; set; }
+    }
+```
+Also let's add configuration for joining entity
+```c#
+public class UserAchievementConfiguration : IEntityTypeConfiguration<UserAchievement>
+    {
+        public void Configure(EntityTypeBuilder<UserAchievement> builder)
+        {
+            builder.HasKey(ua => new
+            {
+                ua.AchievementId,
+                ua.UserId
+            });
+
+            builder.HasOne<User>(ua => ua.User)
+                .WithMany(user => user.UserAchievements)
+                .HasForeignKey(ua => ua.UserId);
+
+            builder.HasOne<Achievement>(ua => ua.Achievement)
+                .WithMany(achievement => achievement.UserAchievements)
+                .HasForeignKey(ua => ua.AchievementId);
+
+            builder.ToTable("UserAchievements");
+        }
+    }
+```
+Everything is ready! Now add joining entity DbSet to DbContext, rebuild your solution and run command for creating and updating database. Many-to-Many relationship in database will look similar to this:
+![image](https://user-images.githubusercontent.com/98330987/178255796-b6c1d239-ae7f-4646-8ed6-7f19d9414c32.png)
+
