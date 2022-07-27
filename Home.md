@@ -5,7 +5,7 @@ It is a backend part of our studying project, so here you can find a list of all
 # Content
 * [Entity Framework Core Configuration](https://github.com/YuraRov/vetClinic/wiki/EF-Configuration)
 * Fluent API
-* Fluent validation
+* [Fluent validation](https://github.com/YuraRov/vetClinic/wiki/Fluent-validation)
 * AutoMapper
 * [Identity Server 4](https://github.com/YuraRov/vetClinic/wiki/IdentityServer4)
 * [Code quality and security (SonarQube and SonarCloud)](https://github.com/YuraRov/vetClinic/wiki/Code-quality-with-SonarQube)
