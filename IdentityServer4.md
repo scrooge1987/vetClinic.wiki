@@ -77,13 +77,43 @@ Package-Manager: `Install-Package IdentityServer4.EntityFramework`<br/>
 Configuration applied while adding IdnetityServer to DI container:
 ![image](https://user-images.githubusercontent.com/59698344/181207382-432747d9-513b-48b2-9866-e85792b2136a.png)
 
+### 5.3 Migrations to DB
+To add a table to DB that stores refresh tokens we have to create and apply EF Migrations in IdentityServer4 project.
+Enter the following command in IdentityServer project directory:
 
-### 5.3 Migrations to db
+- Package-Manager: UpdateDatabase -Context PersistedGrantDbContext
+- EF Core CLI: dotnet-ef database update —context PersistedGrantDbContext
+
 ### 5.4 ProfileService
+This service is needed if you want to send additional claims in access tokens(like role) or/and implement a display of info whether the user is active/inactive(is deleted): [ProfileService.cs](https://github.com/YuraRov/vetClinic/blob/master/IdentityServer/Services/ProfileService.cs)
 
-## 6. Secure web api with IdentityServer4
+## 6. Secure WEB API with IdentityServer4
+To secure WEB API we have to add authentication configuration to DI container. In options we have to configure:
+- Authority - URL of IdentityServer
+- Audience - WEB API protected by IS
+- TokenValidationParameters - validation settings. Token expiry have to be checked here 
 
-## 7. Requesting tokens
-### 7.1 Request access tokens with credentials
-### 7.2 Request access tokens using refresh token
+[Web API Host configuration](https://github.com/YuraRov/vetClinic/blob/master/Host/Program.cs)
+
+After that you can decorate controllers or separate methods with [Authorize] attributes:
+![image](https://user-images.githubusercontent.com/59698344/181227268-784095f8-0b1d-4ca5-bb16-f458e9b66444.png)
+
+## 7. Request and use of tokens
+### 7.1 How to request tokens via HTTP:
+- With user credentials:<br/>
+![image](https://user-images.githubusercontent.com/59698344/181228143-66049773-07a6-4cf4-a6ad-2d4184503154.png)<br/>
+Where `offline_access` scope stands for receiving a refresh token
+- With refresh token:<br/>
+![image](https://user-images.githubusercontent.com/59698344/181229017-86bc563f-5c0f-4811-b611-4936705eba4b.png)
+
+### 7.2 Use access tokens in HTTP requests to WEB API
+![image](https://user-images.githubusercontent.com/59698344/181230670-d23578a8-85c4-43a4-85cb-c66df5951237.png)
+
 ### 7.3 Interceptors on client(Angular) 
+Since we are using the same grant type (password) on the client, so the mechanism of token requests and usage is similar to that described above, unless it is automated with TypeScript.
+
+Here you can explore how tokens are requested during login: [auth.service.ts](https://github.com/YuraRov/vetClinicFrontEnd/blob/master/src/app/core/services/authService/auth.service.ts)
+
+And here how tokens are injected into http requests: [auth.interceptor.ts](https://github.com/YuraRov/vetClinicFrontEnd/blob/master/src/app/core/interceptors/auth.interceptor.ts)
+
+
